@@ -89,3 +89,14 @@ GitHub Actions runs TypeScript validation and a production Next.js build on push
 - Urdu and Pashto labels have an initial translated pass. Balochi and Brahui strings are intentionally marked for fluent educator review where a verified translation is not yet available; English fallback remains visible rather than presenting unreviewed wording as authoritative.
 - Generated lesson plans, worksheet prompts, answer guidance, multigrade schedules and sample AI replies are still template/demo content and are not automatically translated. The selected teaching-language field remains a label only.
 - Language preference is local to the browser and is not yet stored in a teacher account or synchronised across devices.
+
+
+## Step 8 — VATT training integration foundation
+
+- Added a dedicated **My VATT Training** workspace with an illustrative course catalogue.
+- Includes sample courses for effective teaching strategies, multigrade classrooms and assessment for learning.
+- Each course shows its category, intended audience, learning objectives and module list.
+- Teachers can select courses and mark individual modules complete or incomplete.
+- Course progress updates immediately and is saved in browser local storage on the current device.
+- Includes per-course progress bars, a module completion summary and a reset-progress action.
+- All course content and progress are sample demo data. This is not an official VATT course catalogue and is not connected to VATT authentication, an LMS, an API, certificates or a production database. Official integration requires VATT authorisation and approved technical access.
