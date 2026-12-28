@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import LessonPlanner from "../components/lesson-planner";
 import WorksheetGenerator from "../components/worksheet-generator";
 import MultigradeAssistant from "../components/multigrade-assistant";
@@ -34,6 +34,11 @@ export default function HomePage() {
   const [active, setActive] = useState("Overview");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [language, setLanguage] = useState<LanguageCode>("en");
+  useEffect(() => {
+    const saved = window.localStorage.getItem("vatt-ai-language");
+    if (saved && languageOptions.some((option) => option.code === saved)) setLanguage(saved as LanguageCode);
+  }, []);
+  useEffect(() => { window.localStorage.setItem("vatt-ai-language", language); }, [language]);
   const t = (key: string) => translate(language, key);
   const direction = language === "en" ? "ltr" : "rtl";
   const [notice, setNotice] = useState("");
@@ -152,11 +157,11 @@ export default function HomePage() {
               <div className="border-t border-[#edf0ec] bg-[#fffaf0] px-5 py-3 text-[10px] leading-5 text-[#8b6a2d]">Prototype disclosure: responses are generated from built-in examples in this demo. No live AI model, curriculum database, teacher account, or VATT service is connected.</div>
             </section>
           ) : active === "Lesson Planner" ? (
-            <LessonPlanner />
+            <LessonPlanner uiLanguage={language} />
           ) : active === "Worksheets & Quizzes" ? (
-            <WorksheetGenerator />
+            <WorksheetGenerator uiLanguage={language} />
           ) : active === "Multigrade Teaching" ? (
-            <MultigradeAssistant />
+            <MultigradeAssistant uiLanguage={language} />
           ) : (
           <>
           <section className="relative overflow-hidden rounded-[26px] bg-forest px-6 py-8 text-white shadow-soft md:px-9 md:py-10">
