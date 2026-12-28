@@ -8,3 +8,16 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: #f7f8f5; color: #14251f; font-family: Arial, Helvetica, sans-serif; }
 button, input, textarea, select { font: inherit; }
 ::selection { background: #d6eadc; color: #14251f; }
+
+
+@media print {
+  body { background: #fff !important; color: #111 !important; }
+  aside, header, button, form { display: none !important; }
+  main { padding-left: 0 !important; }
+  main > div { max-width: none !important; padding: 0 !important; }
+  #lesson-plan-print { display: block !important; }
+  #lesson-plan-print input,
+  #lesson-plan-print textarea { border: 0 !important; background: #fff !important; color: #111 !important; resize: none !important; }
+  #lesson-plan-print label { break-inside: avoid; border-color: #ddd !important; }
+  #lesson-plan-print .bg-\\[\\#f5f8f4\\] { background: #fff !important; }
+}
