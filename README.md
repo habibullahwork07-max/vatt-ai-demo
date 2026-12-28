@@ -33,11 +33,10 @@ This is a demonstration prototype. AI responses, teacher records, analytics, cou
 
 ## Planned next steps
 
-1. Build the AI lesson plan generator.
-2. Add worksheet and quiz generation.
-3. Add the multigrade teaching assistant demo.
-4. Add multilingual interface behaviour.
-5. Plan secure, authorised VATT integration.
+1. Add worksheet and quiz generation.
+2. Add the multigrade teaching assistant demo.
+3. Add multilingual interface behaviour.
+4. Plan secure, authorised VATT integration.
 
 ## Step 3 — Interactive AI Lesson Plan Generator
 
