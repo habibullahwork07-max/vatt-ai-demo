@@ -33,10 +33,9 @@ This is a demonstration prototype. AI responses, teacher records, analytics, cou
 
 ## Planned next steps
 
-1. Add worksheet and quiz generation.
-2. Add the multigrade teaching assistant demo.
-3. Add multilingual interface behaviour.
-4. Plan secure, authorised VATT integration.
+1. Add the multigrade teaching assistant demo.
+2. Add multilingual interface behaviour.
+3. Plan secure, authorised VATT integration.
 
 ## Step 3 — Interactive AI Lesson Plan Generator
 
@@ -50,3 +49,13 @@ This is a demonstration prototype. AI responses, teacher records, analytics, cou
 ## Quality checks
 
 GitHub Actions runs TypeScript validation and a production Next.js build on pushes to `main` and pull requests. A successful workflow confirms that the code compiles; it does not replace manual browser testing of every interaction.
+
+## Step 4 — Worksheet and Quiz Generator
+
+- Worksheet builder inputs for grade, subject, topic, language, question count and difficulty label
+- Creates a mixed set of multiple-choice, short-answer, true/false and application question templates
+- Editable question prompts and teacher marking guidance
+- Option to include or hide answer guidance
+- Browser print support and plain-text export
+- Topic validation and clear warnings to replace placeholders and review against approved curriculum
+- This is a local template-based prototype, not a live AI question generator; selected language and difficulty are labels, not automatic translation or adaptive difficulty
