@@ -60,7 +60,7 @@ export default function HomePage() {
   const selectNav = (label: string) => {
     setActive(label);
     setMobileOpen(false);
-    if (label !== "Overview" && label !== "Lesson Planner" && label !== "AI Teaching Assistant") setNotice(label + " module selected — interactive module coming in a future build step.");
+    if (label !== "Overview" && label !== "Lesson Planner" && label !== "AI Teaching Assistant" && label !== "Worksheets & Quizzes" && label !== "Multigrade Teaching") setNotice(label + " module selected — interactive module coming in a future build step.");
   };
 
   return (
