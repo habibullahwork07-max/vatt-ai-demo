@@ -5,7 +5,7 @@ import {
   Activity, ArrowUpRight, BookOpen, BookOpenCheck, Bot, CalendarDays,
   CheckCircle2, ChevronDown, ClipboardList, FileQuestion, GraduationCap,
   Headphones, Home, Languages, Library, Menu, MessageCircle, Search,
-  Settings, Sparkles, Users, X, Bell, Clock3, Plus, Download
+  Settings, Sparkles, Users, X, Bell, Clock3, Plus, Download, Send, Lightbulb
 } from "lucide-react";
 
 const navigation = [
@@ -31,6 +31,28 @@ export default function HomePage() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [language, setLanguage] = useState("English");
   const [notice, setNotice] = useState("");
+  const [chatInput, setChatInput] = useState("");
+  const [chatMessages, setChatMessages] = useState<{ role: "teacher" | "assistant"; content: string }[]>([
+    { role: "assistant", content: "Assalam-o-Alaikum! I’m your VATT AI teaching companion. Ask me about lesson delivery, classroom activities, student engagement, or a difficult topic. I can help you think through practical ideas for your classroom.\n\nWhat would you like help with today?" }
+  ]);
+
+  const sendChatMessage = (message?: string) => {
+    const question = (message ?? chatInput).trim();
+    if (!question) return;
+    const lower = question.toLowerCase();
+    let answer = "Thank you for sharing your question. Here is a practical way to approach it:\\n\\n1. **Start with the learning goal:** decide what students should know or be able to do by the end of the lesson.\\n2. **Connect to their experience:** begin with a familiar example from daily life in the community.\\n3. **Make learning active:** use pair work, a short demonstration, drawing, discussion, or locally available materials.\\n4. **Check understanding:** ask students to explain the idea in their own words or complete a short exit question.\\n5. **Adapt your next step:** give additional guidance to students who need support and an extension task to students who are ready.\\n\\n**Teacher tip:** Keep instructions short, demonstrate the task, and invite several students to share their thinking.\\n\\n*Demo notice: This is a sample AI response, not a verified curriculum answer. Please review and adapt it before classroom use.*";
+    if (lower.includes("lesson plan") || lower.includes("plan a lesson")) {
+      answer = "Here is a simple lesson structure you can adapt:\\n\\n**1. Learning objectives (5 min)** — Share two clear outcomes and explain what success looks like.\\n**2. Warm-up (5 min)** — Ask a question connected to students’ daily lives.\\n**3. Teach and model (10 min)** — Explain one concept at a time and demonstrate an example.\\n**4. Guided practice (10 min)** — Let students work in pairs while you check their understanding.\\n**5. Independent practice (7 min)** — Give a short task students can complete on their own.\\n**6. Exit check (3 min)** — Ask one question that shows whether the objectives were met.\\n\\nTell me the **grade, subject, topic, and lesson duration** and I can help shape this into a more detailed plan.\\n\\n*Demo notice: Review this outline against your approved curriculum and textbook.*";
+    } else if (lower.includes("multigrade") || lower.includes("two grades") || lower.includes("different grades")) {
+      answer = "For a multigrade classroom, plan one shared theme with separate tasks for each grade:\\n\\n1. **Bring everyone together (5 min):** introduce a common topic using a story, object, picture, or question.\\n2. **Explain the shared idea (5 min):** keep the explanation accessible to all learners.\\n3. **Split into grade groups:** give each grade a task matched to its learning level.\\n4. **Rotate support:** explain one task, then let the other group work independently with clear instructions.\\n5. **Close together:** invite each group to share what they learned.\\n\\nUse peer helpers carefully, without making older students responsible for teaching the whole class.\\n\\n*Demo notice: This is general guidance. Match tasks to your local syllabus and students’ needs.*";
+    } else if (lower.includes("classroom") || lower.includes("discipline") || lower.includes("behaviour") || lower.includes("behavior")) {
+      answer = "Try a positive, predictable classroom routine:\\n\\n- Agree on 3–4 simple classroom expectations with students.\\n- Teach and practise what each expectation looks and sounds like.\\n- Use a quiet signal to regain attention instead of shouting.\\n- Notice and praise specific positive behaviour.\\n- Give short, clear instructions and check that students understood.\\n- Speak privately and respectfully with a student who is struggling.\\n\\nIf a behaviour continues, look for its cause — task difficulty, unclear instructions, or a need for support — before choosing a response.";
+    } else if (lower.includes("worksheet") || lower.includes("quiz") || lower.includes("mcq") || lower.includes("question")) {
+      answer = "I can help prepare a balanced practice activity. A useful starting mix is:\\n\\n- **Remember:** 2 questions to recall key facts.\\n- **Understand:** 2 questions to explain an idea in students’ own words.\\n- **Apply:** 2 questions using the idea in a new example.\\n- **Reflect:** 1 question asking what was easy or difficult.\\n\\nShare the grade, subject, topic, and number of questions to tailor the worksheet. Check the final questions and answer key before giving them to students.";
+    }
+    setChatMessages((current) => [...current, { role: "teacher", content: question }, { role: "assistant", content: answer }]);
+    setChatInput("");
+  };
 
   const selectNav = (label: string) => {
     setActive(label);
@@ -85,6 +107,46 @@ export default function HomePage() {
 
         <div className="mx-auto max-w-[1440px] px-5 py-8 md:px-9 md:py-10">
           {notice && <div className="mb-5 flex items-center justify-between rounded-xl border border-[#dce9df] bg-[#f0f7f1] px-4 py-3 text-xs font-medium text-forest"><span>{notice}</span><button onClick={() => setNotice("")}><X size={15}/></button></div>}
+          {active === "AI Teaching Assistant" ? (
+            <section className="overflow-hidden rounded-[26px] border border-[#e8ece7] bg-white shadow-sm">
+              <div className="flex flex-col gap-4 border-b border-[#edf0ec] bg-[#f8faf7] px-5 py-6 md:flex-row md:items-center md:justify-between md:px-7">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-forest text-white"><Bot size={24}/></div>
+                  <div><div className="text-[10px] font-bold uppercase tracking-[0.16em] text-forest">VATT AI · Teaching support</div><h1 className="mt-1 text-xl font-extrabold text-ink md:text-2xl">AI Teaching Assistant</h1><p className="mt-1 text-xs text-gray-500">Practical ideas and guidance for your classroom.</p></div>
+                </div>
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#e5eae4] bg-white px-3 py-1.5 text-[10px] font-semibold text-gray-500"><span className="h-2 w-2 rounded-full bg-gold"/> Interactive prototype · Sample responses</span>
+              </div>
+              <div className="grid gap-0 lg:grid-cols-[1fr_260px]">
+                <div className="flex min-h-[570px] flex-col">
+                  <div className="flex-1 space-y-5 px-4 py-6 md:px-7">
+                    {chatMessages.map((message, index) => <div key={index} className={`flex gap-3 ${message.role === "teacher" ? "flex-row-reverse" : ""}`}>
+                      <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${message.role === "teacher" ? "bg-[#e9eef5] text-[#5579a5]" : "bg-[#eaf4ed] text-forest"}`}>{message.role === "teacher" ? <Users size={17}/> : <Sparkles size={17}/>}</div>
+                      <div className={`max-w-[88%] rounded-2xl px-4 py-3 text-[13px] leading-6 md:max-w-[78%] ${message.role === "teacher" ? "rounded-tr-sm bg-forest text-white" : "rounded-tl-sm border border-[#edf0ec] bg-[#f8faf7] text-gray-700"}`}><div className="mb-1 text-[9px] font-bold uppercase tracking-[0.12em] opacity-60">{message.role === "teacher" ? "You" : "VATT AI assistant"}</div><p className="whitespace-pre-wrap">{message.content}</p></div>
+                    </div>)}
+                  </div>
+                  <form onSubmit={(event) => { event.preventDefault(); sendChatMessage(); }} className="border-t border-[#edf0ec] bg-white p-4 md:p-6">
+                    <label htmlFor="teacher-question" className="mb-2 block text-[11px] font-bold text-gray-500">Your teaching question</label>
+                    <div className="flex items-end gap-2 rounded-2xl border border-[#dfe7df] bg-white p-2 shadow-sm focus-within:border-forest">
+                      <textarea id="teacher-question" value={chatInput} onChange={(event) => setChatInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); sendChatMessage(); } }} placeholder="e.g. How can I teach fractions using simple classroom activities?" rows={2} className="max-h-32 min-h-[48px] flex-1 resize-y bg-transparent px-2 py-2 text-sm text-ink outline-none placeholder:text-gray-400"/>
+                      <button type="submit" disabled={!chatInput.trim()} className="mb-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-forest text-white transition hover:bg-[#103b2d] disabled:cursor-not-allowed disabled:opacity-40" aria-label="Send message"><Send size={17}/></button>
+                    </div>
+                    <p className="mt-2 text-[10px] text-gray-400">Press Enter to send · Shift + Enter for a new line</p>
+                  </form>
+                </div>
+                <aside className="border-t border-[#edf0ec] bg-[#fbfcfa] p-5 lg:border-l lg:border-t-0">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-ink"><Lightbulb size={16} className="text-[#b1873d]"/> Try asking</div>
+                  <p className="mt-1 text-[10px] leading-5 text-gray-400">Choose a sample question to explore the demo.</p>
+                  <div className="mt-4 space-y-2">
+                    {["Help me plan a 40-minute lesson.", "How can I manage a multigrade classroom?", "Suggest activities for a difficult topic.", "Create ideas for a short student quiz."].map((prompt) => <button key={prompt} onClick={() => sendChatMessage(prompt)} className="w-full rounded-xl border border-[#e8ece7] bg-white p-3 text-left text-[11px] font-semibold leading-5 text-gray-600 transition hover:border-[#b9d0bf] hover:bg-[#f4f8f4] hover:text-forest">{prompt}<ArrowUpRight size={13} className="mt-1 block text-gray-300"/></button>)}
+                  </div>
+                  <div className="mt-6 rounded-xl bg-[#f0f5ef] p-3"><div className="text-[10px] font-extrabold text-forest">A helpful reminder</div><p className="mt-1 text-[10px] leading-5 text-gray-500">Always review AI suggestions and align teaching materials with approved textbooks, curriculum, and local school guidance.</p></div>
+                  <button onClick={() => setChatMessages([{ role: "assistant", content: "Assalam-o-Alaikum! I’m your VATT AI teaching companion. Ask me about lesson delivery, classroom activities, student engagement, or a difficult topic. What would you like help with today?" }])} className="mt-4 text-[10px] font-bold text-forest hover:underline">Start a new conversation</button>
+                </aside>
+              </div>
+              <div className="border-t border-[#edf0ec] bg-[#fffaf0] px-5 py-3 text-[10px] leading-5 text-[#8b6a2d]">Prototype disclosure: responses are generated from built-in examples in this demo. No live AI model, curriculum database, teacher account, or VATT service is connected.</div>
+            </section>
+          ) : (
+          <>
           <section className="relative overflow-hidden rounded-[26px] bg-forest px-6 py-8 text-white shadow-soft md:px-9 md:py-10">
             <div className="relative z-10 max-w-[610px]">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#d8eadc]"><Sparkles size={13}/> Your classroom, supported by AI</div>
@@ -126,6 +188,8 @@ export default function HomePage() {
             </div>
           </section>
           <footer className="mt-10 flex flex-col gap-2 border-t border-[#e6ebe5] py-6 text-[10px] text-gray-400 sm:flex-row sm:items-center sm:justify-between"><span>© 2026 VATT AI Demo · Built to support teachers in Balochistan</span><span className="font-semibold text-forest">Prototype — not an official VATT service</span></footer>
+          </>
+          )}
         </div>
       </main>
     </div>
