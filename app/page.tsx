@@ -34,11 +34,15 @@ export default function HomePage() {
   const [active, setActive] = useState("Overview");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [language, setLanguage] = useState<LanguageCode>("en");
+  const [languageReady, setLanguageReady] = useState(false);
   useEffect(() => {
     const saved = window.localStorage.getItem("vatt-ai-language");
     if (saved && languageOptions.some((option) => option.code === saved)) setLanguage(saved as LanguageCode);
+    setLanguageReady(true);
   }, []);
-  useEffect(() => { window.localStorage.setItem("vatt-ai-language", language); }, [language]);
+  useEffect(() => {
+    if (languageReady) window.localStorage.setItem("vatt-ai-language", language);
+  }, [language, languageReady]);
   const t = (key: string) => translate(language, key);
   const direction = language === "en" ? "ltr" : "rtl";
   const [notice, setNotice] = useState("");
