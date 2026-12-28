@@ -80,3 +80,12 @@ GitHub Actions runs TypeScript validation and a production Next.js build on push
 - Language preference is currently held in page state and resets to English on a fresh page load; persistent teacher preferences are not connected.
 - This is an initial interface translation pass. Some dashboard cards, lesson/worksheet/multigrade forms, sample assistant answers and generated teaching content remain English. Balochi and Brahui wording should be reviewed by fluent local educators before public deployment.
 - This does not yet provide automatic translation of AI responses or curriculum materials.
+
+
+## Step 7 — Expanded multilingual support
+
+- The selected dashboard language is saved in browser local storage and restored on the next visit on that browser/device.
+- The active language is passed into the Lesson Planner, Worksheet Generator and Multigrade Teaching Assistant so supported interface labels update when the language changes.
+- Urdu and Pashto labels have an initial translated pass. Balochi and Brahui strings are intentionally marked for fluent educator review where a verified translation is not yet available; English fallback remains visible rather than presenting unreviewed wording as authoritative.
+- Generated lesson plans, worksheet prompts, answer guidance, multigrade schedules and sample AI replies are still template/demo content and are not automatically translated. The selected teaching-language field remains a label only.
+- Language preference is local to the browser and is not yet stored in a teacher account or synchronised across devices.
