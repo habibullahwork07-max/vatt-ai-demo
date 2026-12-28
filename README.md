@@ -59,3 +59,15 @@ GitHub Actions runs TypeScript validation and a production Next.js build on push
 - Browser print support and plain-text export
 - Topic validation and clear warnings to replace placeholders and review against approved curriculum
 - This is a local template-based prototype, not a live AI question generator; selected language and difficulty are labels, not automatic translation or adaptive difficulty
+
+
+## Step 5 — Multigrade Teaching Assistant
+
+- Select two or more grade groups in one classroom (Grades 1–8).
+- Set subject, shared topic, lesson duration, teaching-language label and optional class-size note.
+- Generates a timed lesson sequence with a shared opening, a teacher-led rotation for each selected grade, and a shared review / exit check.
+- Shows what the teacher focuses on while the other grade groups complete independent or pair tasks.
+- Includes expected learning checks and practical preparation tips.
+- Supports print / Save as PDF through the browser print dialog.
+- Validates that at least two grades and a topic are selected; generated rotation time matches the chosen lesson duration.
+- This is local template logic, not a live AI model or curriculum-linked lesson generator. Language selection is a label only, not automatic translation.
