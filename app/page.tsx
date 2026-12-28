@@ -7,6 +7,7 @@ import MultigradeAssistant from "../components/multigrade-assistant";
 import TrainingDashboard from "../components/training-dashboard";
 import ResourceLibrary from "../components/resource-library";
 import TextbookScanner from "../components/textbook-scanner";
+import VoiceAssistant from "../components/voice-assistant";
 import { languageOptions, translate, type LanguageCode } from "../lib/i18n";
 import {
   Activity, ArrowUpRight, BookOpen, BookOpenCheck, Bot, CalendarDays,
@@ -24,6 +25,7 @@ const navigation = [
   { label: "Teacher Coach", icon: GraduationCap },
   { label: "Resource Library", icon: Library },
   { label: "AI Textbook Scanner", icon: ScanText },
+  { label: "AI Voice Assistant", icon: Headphones },
   { label: "My VATT Training", icon: BookOpenCheck }
 ];
 
@@ -76,7 +78,7 @@ export default function HomePage() {
   const selectNav = (label: string) => {
     setActive(label);
     setMobileOpen(false);
-    if (label !== "Overview" && label !== "Lesson Planner" && label !== "AI Teaching Assistant" && label !== "Worksheets & Quizzes" && label !== "Multigrade Teaching" && label !== "My VATT Training" && label !== "Resource Library" && label !== "AI Textbook Scanner") setNotice(label + " module selected — interactive module coming in a future build step.");
+    if (label !== "Overview" && label !== "Lesson Planner" && label !== "AI Teaching Assistant" && label !== "Worksheets & Quizzes" && label !== "Multigrade Teaching" && label !== "My VATT Training" && label !== "Resource Library" && label !== "AI Textbook Scanner" && label !== "AI Voice Assistant") setNotice(label + " module selected — interactive module coming in a future build step.");
   };
 
   return (
@@ -176,6 +178,8 @@ export default function HomePage() {
             <ResourceLibrary />
           ) : active === "AI Textbook Scanner" ? (
             <TextbookScanner />
+          ) : active === "AI Voice Assistant" ? (
+            <VoiceAssistant />
           ) : (
           <>
           <section className="relative overflow-hidden rounded-[26px] bg-forest px-6 py-8 text-white shadow-soft md:px-9 md:py-10">
