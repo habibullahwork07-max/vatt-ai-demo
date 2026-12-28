@@ -100,3 +100,13 @@ GitHub Actions runs TypeScript validation and a production Next.js build on push
 - Course progress updates immediately and is saved in browser local storage on the current device.
 - Includes per-course progress bars, a module completion summary and a reset-progress action.
 - All course content and progress are sample demo data. This is not an official VATT course catalogue and is not connected to VATT authentication, an LMS, an API, certificates or a production database. Official integration requires VATT authorisation and approved technical access.
+
+
+## Step 9 — Smart Teaching Resource Library
+
+- Added a dedicated Resource Library workspace with a starter collection of sample teaching guides, classroom activities, assessment ideas and planning tools.
+- Teachers can search resource titles, descriptions and tags.
+- Filter by resource type and subject, view a resource's suggested steps and learning context, and clear filters.
+- Teachers can bookmark resources, filter to saved resources and retain bookmarks in browser local storage on the current device.
+- Includes a clear prototype notice: the sample content is not approved VATT material and is not connected to Balochistan curriculum documents, textbooks, teacher guides or a central content-management system.
+- Official resources must be supplied and reviewed by authorised education/VATT content owners before production use.
