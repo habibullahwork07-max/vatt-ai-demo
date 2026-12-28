@@ -7,7 +7,7 @@ A responsive web prototype for an AI teaching companion designed to support gove
 - Next.js 15, React 19, TypeScript and Tailwind CSS
 - Responsive teacher dashboard shell
 - Workspace navigation for planned AI teaching modules
-- Language selector UI (interface switching is not implemented yet)
+- Language selector with English, Urdu, Balochi, Brahui and Pashto interface options; RTL layout for right-to-left scripts
 - Clearly labelled illustrative dashboard and VATT training data
 
 ## Run locally
@@ -33,9 +33,8 @@ This is a demonstration prototype. AI responses, teacher records, analytics, cou
 
 ## Planned next steps
 
-1. Add the multigrade teaching assistant demo.
-2. Add multilingual interface behaviour.
-3. Plan secure, authorised VATT integration.
+1. Expand translated strings across all teaching tools and generated content.
+2. Add secure, authorised VATT integration.
 
 ## Step 3 — Interactive AI Lesson Plan Generator
 
@@ -71,3 +70,13 @@ GitHub Actions runs TypeScript validation and a production Next.js build on push
 - Supports print / Save as PDF through the browser print dialog.
 - Validates that at least two grades and a topic are selected; generated rotation time matches the chosen lesson duration.
 - This is local template logic, not a live AI model or curriculum-linked lesson generator. Language selection is a label only, not automatic translation.
+
+
+## Step 6 — Multilingual interface foundation
+
+- Added a language dictionary and language selector for English, Urdu, Balochi, Brahui and Pashto.
+- Language changes update key dashboard navigation, headings, assistant labels and common actions without reloading the page.
+- Right-to-left document direction and sidebar placement are applied for Urdu, Balochi, Brahui and Pashto; English remains left-to-right.
+- Language preference is currently held in page state and resets to English on a fresh page load; persistent teacher preferences are not connected.
+- This is an initial interface translation pass. Some dashboard cards, lesson/worksheet/multigrade forms, sample assistant answers and generated teaching content remain English. Balochi and Brahui wording should be reviewed by fluent local educators before public deployment.
+- This does not yet provide automatic translation of AI responses or curriculum materials.
