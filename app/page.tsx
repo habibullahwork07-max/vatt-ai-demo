@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import LessonPlanner from "../components/lesson-planner";
 import {
   Activity, ArrowUpRight, BookOpen, BookOpenCheck, Bot, CalendarDays,
   CheckCircle2, ChevronDown, ClipboardList, FileQuestion, GraduationCap,
@@ -57,7 +58,7 @@ export default function HomePage() {
   const selectNav = (label: string) => {
     setActive(label);
     setMobileOpen(false);
-    if (label !== "Overview") setNotice(label + " module selected — interactive module coming in the next build step.");
+    if (label !== "Overview" && label !== "Lesson Planner" && label !== "AI Teaching Assistant") setNotice(label + " module selected — interactive module coming in a future build step.");
   };
 
   return (
@@ -145,6 +146,8 @@ export default function HomePage() {
               </div>
               <div className="border-t border-[#edf0ec] bg-[#fffaf0] px-5 py-3 text-[10px] leading-5 text-[#8b6a2d]">Prototype disclosure: responses are generated from built-in examples in this demo. No live AI model, curriculum database, teacher account, or VATT service is connected.</div>
             </section>
+          ) : active === "Lesson Planner" ? (
+            <LessonPlanner />
           ) : (
           <>
           <section className="relative overflow-hidden rounded-[26px] bg-forest px-6 py-8 text-white shadow-soft md:px-9 md:py-10">
