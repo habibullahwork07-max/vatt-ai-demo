@@ -5,8 +5,8 @@ import { BookOpen, Clock3, Printer, RefreshCw, Sparkles } from "lucide-react";
 
 type Plan = {
   title: string;
-  objectives: string[];
-  materials: string[];
+  objectives: string;
+  materials: string;
   warmUp: string;
   teaching: string;
   activity: string;
@@ -41,8 +41,8 @@ export default function LessonPlanner() {
         "Describe the main idea of " + topic.trim() + " in their own words.",
         "Identify at least two important facts or examples related to " + topic.trim() + ".",
         "Apply the learning to a short classroom or everyday-life task."
-      ],
-      materials: ["Approved textbook and teacher guide", "Board, chalk or markers", "Locally available objects, pictures or examples", "Student notebooks and pencils"],
+      ].join("\n"),
+      materials: ["Approved textbook and teacher guide", "Board, chalk or markers", "Locally available objects, pictures or examples", "Student notebooks and pencils"].join("\n"),
       warmUp: warm + " minutes — Welcome learners and connect " + topic.trim() + " to something familiar in their community. Ask two quick questions to find out what they already know.",
       teaching: teach + " minutes — Introduce the learning objectives. Explain " + topic.trim() + " in small steps, model one clear example, use the textbook where relevant, and pause to check understanding.",
       activity: practice + " minutes — Students work individually, in pairs or small groups on a task about " + topic.trim() + ". Provide a guided example for learners who need support and an extension question for learners ready for a challenge.",
@@ -97,8 +97,8 @@ export default function LessonPlanner() {
           {!plan ? <div className="flex min-h-[420px] flex-col items-center justify-center px-5 text-center"><div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#edf5ee] text-forest"><BookOpen size={29}/></div><h3 className="mt-5 text-sm font-extrabold text-ink">Your lesson plan will appear here</h3><p className="mt-2 max-w-sm text-xs leading-6 text-gray-500">Enter a grade, subject and topic, then select Generate lesson plan. You can edit the generated sections before printing.</p></div> : <div className="space-y-4 pt-4" id="lesson-plan-print">
             <div className="rounded-xl bg-[#f5f8f4] p-4"><div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wide text-forest"><Clock3 size={13}/>{grade} · {subject} · {duration}</div><input aria-label="Lesson plan title" value={plan.title} onChange={(e) => updatePlan("title",e.target.value)} className="mt-2 w-full bg-transparent text-lg font-extrabold text-ink outline-none"/><p className="mt-1 text-[10px] text-gray-500">Teaching language: {language} · Learner level: {level}</p></div>
             <div className="space-y-3">
-              <PlanSection title="Learning objectives" value={plan.objectives.join("\n")} onChange={(v) => updatePlan("objectives",v)} hint="Write one objective per line."/>
-              <PlanSection title="Teaching and learning materials" value={plan.materials.join("\n")} onChange={(v) => updatePlan("materials",v)} hint="Write one resource per line."/>
+              <PlanSection title="Learning objectives" value={plan.objectives} onChange={(v) => updatePlan("objectives",v)} hint="Write one objective per line."/>
+              <PlanSection title="Teaching and learning materials" value={plan.materials} onChange={(v) => updatePlan("materials",v)} hint="Write one resource per line."/>
               <PlanSection title="1. Warm-up and prior knowledge" value={plan.warmUp} onChange={(v) => updatePlan("warmUp",v)}/>
               <PlanSection title="2. Teacher explanation and modelling" value={plan.teaching} onChange={(v) => updatePlan("teaching",v)}/>
               <PlanSection title="3. Student activity and guided practice" value={plan.activity} onChange={(v) => updatePlan("activity",v)}/>
