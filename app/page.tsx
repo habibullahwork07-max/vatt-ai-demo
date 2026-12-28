@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import LessonPlanner from "../components/lesson-planner";
+import WorksheetGenerator from "../components/worksheet-generator";
 import {
   Activity, ArrowUpRight, BookOpen, BookOpenCheck, Bot, CalendarDays,
   CheckCircle2, ChevronDown, ClipboardList, FileQuestion, GraduationCap,
@@ -148,6 +149,8 @@ export default function HomePage() {
             </section>
           ) : active === "Lesson Planner" ? (
             <LessonPlanner />
+          ) : active === "Worksheets & Quizzes" ? (
+            <WorksheetGenerator />
           ) : (
           <>
           <section className="relative overflow-hidden rounded-[26px] bg-forest px-6 py-8 text-white shadow-soft md:px-9 md:py-10">
