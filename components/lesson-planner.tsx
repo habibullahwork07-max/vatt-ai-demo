@@ -1,4 +1,5 @@
 "use client";
+import { translate, type LanguageCode } from "../lib/i18n";
 
 import { useState } from "react";
 import { BookOpen, Clock3, Printer, RefreshCw, Sparkles } from "lucide-react";
@@ -14,7 +15,8 @@ type Plan = {
   homework: string;
 };
 
-export default function LessonPlanner() {
+export default function LessonPlanner({ uiLanguage = "en" }: { uiLanguage?: LanguageCode }) {
+  const t = (key: string) => translate(uiLanguage, key);
   const [grade, setGrade] = useState("Grade 5");
   const [subject, setSubject] = useState("General Science");
   const [topic, setTopic] = useState("");
@@ -58,13 +60,13 @@ export default function LessonPlanner() {
   return (
     <section className="space-y-6">
       <div className="rounded-[26px] bg-forest px-6 py-7 text-white md:px-8">
-        <div className="flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15"><BookOpen size={22}/></div><div><div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#d8eadc]">VATT AI · Planning tool</div><h1 className="mt-1 text-2xl font-extrabold">AI Lesson Plan Generator</h1></div></div>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-white/75">Prepare a practical, time-balanced lesson outline. Complete the details below, generate a draft, then edit it for your learners and local curriculum.</p>
+        <div className="flex items-center gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15"><BookOpen size={22}/></div><div><div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#d8eadc]">VATT AI · Planning tool</div><h1 className="mt-1 text-2xl font-extrabold">{t("AI Lesson Plan Generator")}</h1></div></div>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-white/75">{t("Prepare a practical, time-balanced lesson outline. Complete the details below, generate a draft, then edit it for your learners and local curriculum.")}</p>
       </div>
 
       <div className="grid gap-6 xl:grid-cols-[0.85fr_1.15fr]">
         <div className="rounded-2xl border border-[#e9ede8] bg-white p-5 shadow-sm md:p-6">
-          <div className="mb-5"><h2 className="text-base font-extrabold text-ink">Lesson details</h2><p className="mt-1 text-xs text-gray-500">Tell us what you are going to teach.</p></div>
+          <div className="mb-5"><h2 className="text-base font-extrabold text-ink">{t("Lesson details")}</h2><p className="mt-1 text-xs text-gray-500">{t("Tell us what you are going to teach.")}</p></div>
           <form onSubmit={(event) => { event.preventDefault(); generatePlan(); }} className="space-y-4">
             <label className="block text-xs font-bold text-gray-600">Grade
               <select value={grade} onChange={(e) => setGrade(e.target.value)} className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-medium text-ink outline-none focus:border-forest">{["Pre-primary","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Grade 8","Grade 9","Grade 10"].map((v) => <option key={v}>{v}</option>)}</select>
@@ -93,8 +95,8 @@ export default function LessonPlanner() {
         </div>
 
         <div className="rounded-2xl border border-[#e9ede8] bg-white p-5 shadow-sm md:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4"><div><div className="text-[10px] font-bold uppercase tracking-[0.15em] text-forest">Your lesson draft</div><h2 className="mt-1 text-base font-extrabold text-ink">Teaching plan</h2></div><div className="flex gap-2"><button type="button" disabled={!plan} onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-600 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"><Printer size={14}/> Print / PDF</button><button type="button" onClick={() => setPlan(null)} disabled={!plan} aria-label="Clear lesson plan" className="rounded-lg border border-gray-200 p-2 text-gray-500 hover:bg-gray-50 disabled:opacity-40"><RefreshCw size={14}/></button></div></div>
-          {!plan ? <div className="flex min-h-[420px] flex-col items-center justify-center px-5 text-center"><div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#edf5ee] text-forest"><BookOpen size={29}/></div><h3 className="mt-5 text-sm font-extrabold text-ink">Your lesson plan will appear here</h3><p className="mt-2 max-w-sm text-xs leading-6 text-gray-500">Enter a grade, subject and topic, then select Generate lesson plan. You can edit the generated sections before printing.</p></div> : <div className="space-y-4 pt-4" id="lesson-plan-print">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4"><div><div className="text-[10px] font-bold uppercase tracking-[0.15em] text-forest">{t("Your lesson draft")}</div><h2 className="mt-1 text-base font-extrabold text-ink">{t("Teaching plan")}</h2></div><div className="flex gap-2"><button type="button" disabled={!plan} onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-600 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"><Printer size={14}/> Print / PDF</button><button type="button" onClick={() => setPlan(null)} disabled={!plan} aria-label="Clear lesson plan" className="rounded-lg border border-gray-200 p-2 text-gray-500 hover:bg-gray-50 disabled:opacity-40"><RefreshCw size={14}/></button></div></div>
+          {!plan ? <div className="flex min-h-[420px] flex-col items-center justify-center px-5 text-center"><div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#edf5ee] text-forest"><BookOpen size={29}/></div><h3 className="mt-5 text-sm font-extrabold text-ink">{t("Your lesson plan will appear here")}</h3><p className="mt-2 max-w-sm text-xs leading-6 text-gray-500">Enter a grade, subject and topic, then select Generate lesson plan. You can edit the generated sections before printing.</p></div> : <div className="space-y-4 pt-4" id="lesson-plan-print">
             <div className="rounded-xl bg-[#f5f8f4] p-4"><div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wide text-forest"><Clock3 size={13}/>{grade} · {subject} · {duration}</div><input aria-label="Lesson plan title" value={plan.title} onChange={(e) => updatePlan("title",e.target.value)} className="mt-2 w-full bg-transparent text-lg font-extrabold text-ink outline-none"/><p className="mt-1 text-[10px] text-gray-500">Teaching language: {language} · Learner level: {level}</p></div>
             <div className="space-y-3">
               <PlanSection title="Learning objectives" value={plan.objectives} onChange={(v) => updatePlan("objectives",v)} hint="Write one objective per line."/>
