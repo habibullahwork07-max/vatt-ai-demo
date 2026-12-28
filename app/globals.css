@@ -19,5 +19,4 @@ button, input, textarea, select { font: inherit; }
   #lesson-plan-print input,
   #lesson-plan-print textarea { border: 0 !important; background: #fff !important; color: #111 !important; resize: none !important; }
   #lesson-plan-print label { break-inside: avoid; border-color: #ddd !important; }
-  #lesson-plan-print .bg-\\[\\#f5f8f4\\] { background: #fff !important; }
 }
