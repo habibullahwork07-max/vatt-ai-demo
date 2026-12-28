@@ -110,3 +110,15 @@ GitHub Actions runs TypeScript validation and a production Next.js build on push
 - Teachers can bookmark resources, filter to saved resources and retain bookmarks in browser local storage on the current device.
 - Includes a clear prototype notice: the sample content is not approved VATT material and is not connected to Balochistan curriculum documents, textbooks, teacher guides or a central content-management system.
 - Official resources must be supplied and reviewed by authorised education/VATT content owners before production use.
+
+
+## Step 10 — AI Textbook Scanner prototype
+
+- Added an **AI Textbook Scanner** workspace to the teacher navigation.
+- Accepts TXT, Markdown, CSV, PDF and common image uploads up to 10 MB.
+- Reads plain-text files directly in the browser; PDF and image uploads are accepted as source references but require the teacher to paste/type extracted text because OCR is not yet connected.
+- Provides an editable text area, word count, copy action, and a minimum-text validation before generating study support.
+- Generates a local rule-based short summary, frequent English key terms and sample short-answer/application questions from the supplied text.
+- Allows the teacher to download the generated study notes as a TXT file.
+- Uploaded file content is handled in the browser by this feature and is not sent to a VATT server.
+- This is not a live AI or OCR integration. PDF/image text extraction, multilingual OCR, model-based analysis, curriculum grounding and secure server-side document storage require later implementation and review. Generated notes must be checked against approved textbooks and curriculum guidance.
