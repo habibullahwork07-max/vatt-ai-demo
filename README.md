@@ -38,3 +38,16 @@ This is a demonstration prototype. AI responses, teacher records, analytics, cou
 3. Add the multigrade teaching assistant demo.
 4. Add multilingual interface behaviour.
 5. Plan secure, authorised VATT integration.
+
+## Step 3 — Interactive AI Lesson Plan Generator
+
+- Form inputs for grade, subject, topic, teaching language, lesson duration and learner level
+- Generates a structured lesson outline with objectives, materials, timed teaching stages, assessment and home learning
+- Editable lesson title and lesson sections
+- Print / Save as PDF action using the browser print dialog
+- Required-topic validation and a clear curriculum-review reminder
+- Demo generation is local template logic; it is not connected to a live AI model or curriculum database
+
+## Quality checks
+
+GitHub Actions runs TypeScript validation and a production Next.js build on pushes to `main` and pull requests. A successful workflow confirms that the code compiles; it does not replace manual browser testing of every interaction.
