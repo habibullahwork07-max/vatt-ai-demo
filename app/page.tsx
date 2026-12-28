@@ -6,11 +6,12 @@ import WorksheetGenerator from "../components/worksheet-generator";
 import MultigradeAssistant from "../components/multigrade-assistant";
 import TrainingDashboard from "../components/training-dashboard";
 import ResourceLibrary from "../components/resource-library";
+import TextbookScanner from "../components/textbook-scanner";
 import { languageOptions, translate, type LanguageCode } from "../lib/i18n";
 import {
   Activity, ArrowUpRight, BookOpen, BookOpenCheck, Bot, CalendarDays,
   CheckCircle2, ChevronDown, ClipboardList, FileQuestion, GraduationCap,
-  Headphones, Home, Languages, Library, Menu, MessageCircle, Search,
+  Headphones, Home, Languages, Library, Menu, MessageCircle, Search, ScanText,
   Settings, Sparkles, Users, X, Bell, Clock3, Plus, Download, Send, Lightbulb
 } from "lucide-react";
 
@@ -22,6 +23,7 @@ const navigation = [
   { label: "Multigrade Teaching", icon: Users },
   { label: "Teacher Coach", icon: GraduationCap },
   { label: "Resource Library", icon: Library },
+  { label: "AI Textbook Scanner", icon: ScanText },
   { label: "My VATT Training", icon: BookOpenCheck }
 ];
 
@@ -74,7 +76,7 @@ export default function HomePage() {
   const selectNav = (label: string) => {
     setActive(label);
     setMobileOpen(false);
-    if (label !== "Overview" && label !== "Lesson Planner" && label !== "AI Teaching Assistant" && label !== "Worksheets & Quizzes" && label !== "Multigrade Teaching" && label !== "My VATT Training" && label !== "Resource Library") setNotice(label + " module selected — interactive module coming in a future build step.");
+    if (label !== "Overview" && label !== "Lesson Planner" && label !== "AI Teaching Assistant" && label !== "Worksheets & Quizzes" && label !== "Multigrade Teaching" && label !== "My VATT Training" && label !== "Resource Library" && label !== "AI Textbook Scanner") setNotice(label + " module selected — interactive module coming in a future build step.");
   };
 
   return (
@@ -172,6 +174,8 @@ export default function HomePage() {
             <TrainingDashboard />
           ) : active === "Resource Library" ? (
             <ResourceLibrary />
+          ) : active === "AI Textbook Scanner" ? (
+            <TextbookScanner />
           ) : (
           <>
           <section className="relative overflow-hidden rounded-[26px] bg-forest px-6 py-8 text-white shadow-soft md:px-9 md:py-10">
