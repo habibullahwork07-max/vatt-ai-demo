@@ -68,24 +68,24 @@ export default function LessonPlanner({ uiLanguage = "en" }: { uiLanguage?: Lang
         <div className="rounded-2xl border border-[#e9ede8] bg-white p-5 shadow-sm md:p-6">
           <div className="mb-5"><h2 className="text-base font-extrabold text-ink">{t("Lesson details")}</h2><p className="mt-1 text-xs text-gray-500">{t("Tell us what you are going to teach.")}</p></div>
           <form onSubmit={(event) => { event.preventDefault(); generatePlan(); }} className="space-y-4">
-            <label className="block text-xs font-bold text-gray-600">Grade
+            <label className="block text-xs font-bold text-gray-600">{t("Grade")}
               <select value={grade} onChange={(e) => setGrade(e.target.value)} className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-medium text-ink outline-none focus:border-forest">{["Pre-primary","Grade 1","Grade 2","Grade 3","Grade 4","Grade 5","Grade 6","Grade 7","Grade 8","Grade 9","Grade 10"].map((v) => <option key={v}>{v}</option>)}</select>
             </label>
-            <label className="block text-xs font-bold text-gray-600">Subject
+            <label className="block text-xs font-bold text-gray-600">{t("Subject")}
               <select value={subject} onChange={(e) => setSubject(e.target.value)} className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-medium text-ink outline-none focus:border-forest">{["General Science","Mathematics","English","Urdu","Balochi","Brahui","Pashto","Social Studies","Islamiyat","Computer Studies"].map((v) => <option key={v}>{v}</option>)}</select>
             </label>
-            <label className="block text-xs font-bold text-gray-600">Lesson topic
+            <label className="block text-xs font-bold text-gray-600">{t("Lesson topic")}
               <input value={topic} onChange={(e) => { setTopic(e.target.value); setError(""); }} placeholder="e.g. Parts of a plant" className="mt-2 w-full rounded-xl border border-gray-200 px-3 py-3 text-sm font-medium text-ink outline-none placeholder:text-gray-400 focus:border-forest"/>
             </label>
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="block text-xs font-bold text-gray-600">Teaching language
+              <label className="block text-xs font-bold text-gray-600">{t("Teaching language")}
                 <select value={language} onChange={(e) => setLanguage(e.target.value)} className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-medium text-ink outline-none focus:border-forest">{["English","Urdu","Balochi","Brahui","Pashto"].map((v) => <option key={v}>{v}</option>)}</select>
               </label>
-              <label className="block text-xs font-bold text-gray-600">Duration
+              <label className="block text-xs font-bold text-gray-600">{t("Duration")}
                 <select value={duration} onChange={(e) => setDuration(e.target.value)} className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-medium text-ink outline-none focus:border-forest">{["30 minutes","35 minutes","40 minutes","45 minutes","60 minutes"].map((v) => <option key={v}>{v}</option>)}</select>
               </label>
             </div>
-            <label className="block text-xs font-bold text-gray-600">Learner level
+            <label className="block text-xs font-bold text-gray-600">{t("Learner level")}
               <select value={level} onChange={(e) => setLevel(e.target.value)} className="mt-2 w-full rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-medium text-ink outline-none focus:border-forest"><option>Mixed ability</option><option>Needs additional support</option><option>At expected level</option><option>Ready for extension</option></select>
             </label>
             {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700">{error}</p>}
